@@ -27,6 +27,109 @@ app.add_middleware(
 
 Base.metadata.create_all(bind=engine)
 
+def seed_games():
+    db = Session()
+    try:
+        if db.query(ModelGame).count() == 0:
+            initial_games = [
+                ModelGame(
+                    title="Sekiro: Shadows Die Twice",
+                    description="Combate con katana y sigilo en el Japón feudal durante el periodo Sengoku.",
+                    release_year=2019,
+                    rating=9.5,
+                    genre="Action RPG",
+                    platform="PC / Consolas",
+                    image_url="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/814380/header.jpg"
+                ),
+                ModelGame(
+                    title="Dark Souls III",
+                    description="Enfrenta jefes colosales en un mundo decadente de fantasía oscura.",
+                    release_year=2016,
+                    rating=9.3,
+                    genre="Action RPG",
+                    platform="PC / Consolas",
+                    image_url="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/374320/header.jpg"
+                ),
+                ModelGame(
+                    title="Baldur's Gate 3",
+                    description="RPG por turnos basado en Dungeons & Dragons con decisiones profundas.",
+                    release_year=2023,
+                    rating=9.8,
+                    genre="RPG",
+                    platform="PC / Consolas",
+                    image_url="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/header.jpg"
+                ),
+                ModelGame(
+                    title="Resident Evil 4",
+                    description="Leon S. Kennedy viaja a un remoto pueblo europeo en una misión de rescate.",
+                    release_year=2023,
+                    rating=9.4,
+                    genre="Survival Horror",
+                    platform="Multiplataforma",
+                    image_url="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/header.jpg"
+                ),
+                ModelGame(
+                    title="God of War",
+                    description="Kratos y su hijo Atreus emprenden un viaje por los reinos de la mitología nórdica.",
+                    release_year=2018,
+                    rating=9.6,
+                    genre="Acción y Aventura",
+                    platform="PC / PlayStation",
+                    image_url="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/header.jpg"
+                ),
+                ModelGame(
+                    title="Stardew Valley",
+                    description="Restaura la granja de tu abuelo, cultiva y forma parte de un pueblo tranquilo.",
+                    release_year=2016,
+                    rating=9.7,
+                    genre="Simulación",
+                    platform="Multiplataforma",
+                    image_url="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg"
+                ),
+                ModelGame(
+                    title="DOOM Eternal",
+                    description="Acción frenética en primera persona contra hordas demoníacas por toda la Tierra.",
+                    release_year=2020,
+                    rating=9.1,
+                    genre="Shooter",
+                    platform="Multiplataforma",
+                    image_url="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/782330/header.jpg"
+                ),
+                ModelGame(
+                    title="Persona 5 Royal",
+                    description="Estudiantes de Tokio lideran a los Ladrones Fantasma en combates por turnos.",
+                    release_year=2020,
+                    rating=9.6,
+                    genre="JRPG",
+                    platform="Multiplataforma",
+                    image_url="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1687950/header.jpg"
+                ),
+                ModelGame(
+                    title="Celeste",
+                    description="Plataformas de precisión donde acompañas a Madeline a escalar una montaña.",
+                    release_year=2018,
+                    rating=9.4,
+                    genre="Plataformas",
+                    platform="Multiplataforma",
+                    image_url="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/504230/header.jpg"
+                ),
+                ModelGame(
+                    title="Monster Hunter: World",
+                    description="Rastrea y caza monstruos gigantescos en ecosistemas vivos solo o en cooperativo.",
+                    release_year=2018,
+                    rating=9.0,
+                    genre="Action RPG",
+                    platform="PC / Consolas",
+                    image_url="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/582010/header.jpg"
+                ),
+            ]
+            db.add_all(initial_games)
+            db.commit()
+    finally:
+        db.close()
+
+seed_games()
+
 class BearerJWT(HTTPBearer):
     async def __call__(self, request: Request):
         auth = await super().__call__(request)

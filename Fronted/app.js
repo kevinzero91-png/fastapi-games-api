@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:4000";
+const API_URL = "https://fastapi-games-api.onrender.com";
 const DEFAULT_COVER = "https://placehold.co/600x340/35147a/fad318?text=GameVault";
 
 let jwtToken = localStorage.getItem("jwt_token") || "";
