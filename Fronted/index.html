@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameVault | Catálogo de Videojuegos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Barra superior estilo Eneba -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="brand" onclick="loadGames()">
+        <span class="brand-icon">G</span>
+        <span class="brand-text">game<span>vault</span></span>
+      </div>
+
+      <form id="filterForm" class="search-bar">
+        <input
+          type="text"
+          id="genreFilter"
+          placeholder="Buscar por género (ej. Action RPG, Sandbox)..."
+          minlength="3"
+          maxlength="25"
+        >
+        <button type="submit" class="btn-search">Filtrar</button>
+        <button type="button" id="resetFilterBtn" class="btn-reset" title="Ver todos">✕</button>
+      </form>
+
+      <div class="nav-actions">
+        <span id="authStatus" class="status-pill offline">Sin sesión</span>
+        <button id="openLoginBtn" class="btn-yellow">Iniciar sesión</button>
+        <button id="logoutBtn" class="btn-outline hidden">Salir</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="container main-content">
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Barra de acciones del catálogo -->
+    <section class="catalog-header">
+      <div>
+        <h1>Catálogo de Videojuegos</h1>
+        <p class="subtitle">Gestiona tu biblioteca conectada a FastAPI, SQLAlchemy y JWT</p>
+      </div>
+      <div class="header-buttons">
+        <button id="refreshBtn" class="btn-outline">Recargar</button>
+        <button id="openGameModalBtn" class="btn-yellow">+ Agregar videojuego</button>
+      </div>
+    </section>
+
+    <!-- Estado bloqueado (sin JWT) -->
+    <section id="lockedState" class="empty-state">
+      <div class="empty-icon">🔒</div>
+      <h2>Inicia sesión para ver el catálogo</h2>
+      <p>La ruta <code>GET /games</code> está protegida con autenticación Bearer JWT.</p>
+      <button id="lockedLoginBtn" class="btn-yellow">Autenticarse ahora</button>
+    </section>
+
+    <!-- Grid de tarjetas de videojuegos -->
+    <section id="gamesGrid" class="games-grid hidden"></section>
+  </main>
+
+  <!-- Modal de Inicio de Sesión (POST /login) -->
+  <div id="loginModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Iniciar sesión (JWT)</h3>
+        <button class="modal-close" data-close="loginModal">✕</button>
+      </div>
+      <form id="loginForm" class="modal-form">
+        <div class="form-group">
+          <label for="email">Correo electrónico</label>
+          <input type="email" id="email" value="kevinzero91@gmail.com" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Contraseña</label>
+          <input type="password" id="password" value="123" required>
+        </div>
+        <button type="submit" class="btn-yellow full-width">Obtener Token</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Crear / Editar Videojuego (POST /games | PUT /games/{id}) -->
+  <div id="gameModal" class="modal hidden">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3 id="gameModalTitle">Registrar Videojuego</h3>
+        <button class="modal-close" data-close="gameModal">✕</button>
+      </div>
+      <form id="gameForm" class="modal-form">
+        <input type="hidden" id="gameId">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="title">Título (3–60 caracteres)</label>
+            <input type="text" id="title" minlength="3" maxlength="60" placeholder="Ej. Bloodborne" required>
+          </div>
+          <div class="form-group">
+            <label for="platform">Plataforma (2–30 caracteres)</label>
+            <input type="text" id="platform" minlength="2" maxlength="30" placeholder="Ej. PC, PlayStation 5" required>
+          </div>
+        </div>
+
+        <div class="form-row three-cols">
+          <div class="form-group">
+            <label for="genre">Género (3–25 caracteres)</label>
+            <input type="text" id="genre" minlength="3" maxlength="25" placeholder="Ej. Action RPG" required>
+          </div>
+          <div class="form-group">
+            <label for="release_year">Año (1970–2030)</label>
+            <input type="number" id="release_year" min="1970" max="2030" value="2024" required>
+          </div>
+          <div class="form-group">
+            <label for="rating">Rating (1–10)</label>
+            <input type="number" id="rating" min="1" max="10" step="0.1" value="9.0" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="image_url">URL de portada (opcional)</label>
+          <input type="url" id="image_url" maxlength="500" placeholder="https://ejemplo.com/portada.jpg">
+        </div>
+
+        <div class="form-group">
+          <label for="description">Descripción (15–120 caracteres)</label>
+          <textarea id="description" rows="3" minlength="15" maxlength="120" placeholder="Describe brevemente el videojuego..." required></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-outline" data-close="gameModal">Cancelar</button>
+          <button type="submit" id="saveGameBtn" class="btn-yellow">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
