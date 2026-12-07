@@ -161,9 +161,113 @@ def login(user: User):
         return JSONResponse(status_code=200, content=token)
     raise HTTPException(status_code=401, detail='Credenciales inválidas')
 
-@app.get("/", tags=['inicio'])
+@app.get("/", tags=['inicio'], include_in_schema=False)
 def read_root():
-    return HTMLResponse('<h2>API de Videojuegos activa!</h2>')
+    html_content = """
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>GameVault | API de Videojuegos</title>
+        <style>
+            * { box-sizing: border-box; margin: 0; padding: 0; }
+            body {
+                font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+                background: radial-gradient(circle at top, #31127a 0%, #150838 70%);
+                color: #ffffff;
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 24px;
+            }
+            .card {
+                background: rgba(30, 12, 74, 0.85);
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                border-radius: 16px;
+                padding: 40px 32px;
+                max-width: 480px;
+                width: 100%;
+                text-align: center;
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            }
+            .badge {
+                display: inline-block;
+                background: rgba(34, 197, 94, 0.15);
+                color: #4ade80;
+                border: 1px solid rgba(74, 222, 128, 0.35);
+                padding: 5px 14px;
+                border-radius: 999px;
+                font-size: 0.8rem;
+                font-weight: 600;
+                margin-bottom: 18px;
+            }
+            h1 {
+                font-size: 1.9rem;
+                margin-bottom: 10px;
+                letter-spacing: -0.5px;
+            }
+            h1 span { color: #facc15; }
+            p {
+                color: #c4b5fd;
+                font-size: 0.95rem;
+                line-height: 1.5;
+                margin-bottom: 28px;
+            }
+            .actions {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+            }
+            a.btn {
+                display: block;
+                text-decoration: none;
+                padding: 14px 20px;
+                border-radius: 10px;
+                font-weight: 700;
+                font-size: 0.98rem;
+                transition: transform 0.15s ease, filter 0.15s ease;
+            }
+            a.btn:hover {
+                transform: translateY(-2px);
+                filter: brightness(1.06);
+            }
+            .btn-primary {
+                background: #facc15;
+                color: #150838;
+            }
+            .btn-secondary {
+                background: rgba(255, 255, 255, 0.08);
+                color: #ffffff;
+                border: 1px solid rgba(255, 255, 255, 0.22);
+            }
+            footer {
+                margin-top: 26px;
+                font-size: 0.78rem;
+                color: #8b7ec8;
+            }
+        </style>
+    </head>
+    <body>
+        <main class="card">
+            <div class="badge">● API en línea</div>
+            <h1>Game<span>Vault</span></h1>
+            <p>API REST para gestionar un catálogo de videojuegos construida con FastAPI, SQLAlchemy y autenticación JWT.</p>
+            <div class="actions">
+                <a class="btn btn-primary" href="https://kevinzero91-png.github.io/fastapi-games-api/Fronted/">
+                    Abrir Interfaz Web (GameVault)
+                </a>
+                <a class="btn btn-secondary" href="/docs">
+                    Ir a la Documentación de la API (/docs)
+                </a>
+            </div>
+            <footer>Arquitectura Web • FastAPI + Render + GitHub Pages</footer>
+        </main>
+    </body>
+    </html>
+    """
+    return HTMLResponse(content=html_content)
 
 @app.get('/games', tags=['Games'], status_code=200, dependencies=[Depends(BearerJWT())])
 def get_games():
